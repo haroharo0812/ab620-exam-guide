@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB-620 出題編（模擬問題集・追加方式）</title>
+<style>
+  :root{
+    --navy:#2a1a4a; --blue:#0f6cbd; --lightblue:#f3ecfb; --border:#d9d2e6;
+    --bg:#f8f7fb; --card:#fff; --text:#2a2333; --muted:#6b5f7c;
+    --ok:#2e7d32; --ng:#c62828;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Yu Gothic UI","Meiryo",sans-serif; background:var(--bg); color:var(--text); line-height:1.75; font-size:15px;}
+  .wrap{max-width:980px; margin:0 auto; padding:24px 16px 80px;}
+  header.hero{background:linear-gradient(135deg,#2a1a4a,#6b3fa0); color:#fff; border-radius:12px; padding:30px; margin-bottom:22px;}
+  header.hero h1{font-size:24px; margin-bottom:6px;}
+  header.hero .sub{opacity:.9; font-size:13.5px;}
+  .info{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:20px; font-size:13.5px;}
+  .info b.t{color:var(--navy);}
+  .dayblock{margin-bottom:34px;}
+  h2.day{background:var(--navy); color:#fff; padding:10px 16px; border-radius:8px; font-size:17px; margin-bottom:12px;}
+  h2.day .cnt{font-size:12.5px; opacity:.85; margin-left:10px;}
+  .q{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px;}
+  .q .qhead{font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .q .qhead .dom{display:inline-block; background:var(--lightblue); color:var(--navy); padding:1px 8px; border-radius:8px; margin-right:6px;}
+  .q .qhead .typ{display:inline-block; background:#fdecdb; color:#a05a1b; padding:1px 8px; border-radius:8px;}
+  .q .stem{font-weight:bold; margin-bottom:10px;}
+  .q .stem .en{font-weight:normal; font-size:12px; color:var(--muted); display:block; margin-top:2px;}
+  .opts label{display:block; padding:7px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; cursor:pointer; background:#fbfafd;}
+  .opts label:hover{background:var(--lightblue);}
+  .opts input{margin-right:8px;}
+  .ynrow{display:flex; align-items:center; gap:12px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; background:#fbfafd; flex-wrap:wrap;}
+  .ynrow .st{flex:1; min-width:220px;}
+  .ynrow label{cursor:pointer; white-space:nowrap;}
+  .ynrow input{margin-right:4px;}
+  .exp{display:none; margin-top:10px; border-radius:8px; padding:10px 14px; font-size:13.5px; background:#f1f8e9; border:1px solid #c5e1a5;}
+  .exp .ans{font-weight:bold; color:var(--ok);}
+  .q.correct{border-color:var(--ok); box-shadow:0 0 0 1px var(--ok);}
+  .q.wrong{border-color:var(--ng); box-shadow:0 0 0 1px var(--ng);}
+  .q .mark{float:right; font-weight:bold; display:none;}
+  .q.correct .mark.o{display:inline; color:var(--ok);}
+  .q.wrong .mark.x{display:inline; color:var(--ng);}
+  .gradebar{position:sticky; bottom:0; background:var(--navy); color:#fff; border-radius:10px; padding:12px 18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:20px;}
+  .gradebar button{background:#ffca28; border:none; color:#333; font-weight:bold; padding:8px 20px; border-radius:8px; cursor:pointer; font-size:14px;}
+  .gradebar button:hover{filter:brightness(1.06);}
+  .gradebar .score{font-size:15px;}
+  footer{margin-top:36px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:12px;}
+  a{color:var(--blue);}
+  @media (max-width:640px){ header.hero{padding:20px 16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>AB-620 出題編（模擬問題集）</h1>
+  <div class="sub">Designing and Building Integrated AI Solutions in Copilot Studio（AI Agent Builder Associate）｜毎回の依頼ごとに問題セットを追加し、最終的に全サブスキルを網羅する方式<br>
+  現在の収録：<b>第1回（2026年7月27日）全39問</b>｜解説は別ファイル「ab620-kaisetsu.html」参照</div>
+</header>
+
+<div class="info">
+  <b class="t">使い方・方針：</b>
+  ①各問に解答→ページ下部の「採点する」で一括採点と全解説表示。
+  ②本試験は<b>英語のみ提供</b>のため、設問に英語キーワードを併記しています。
+  ③出題形式は「択一」「複数選択」「はい/いいえ」を混在（実際の形式は非公開のため、公式試験サンドボックスとAssociate試験の一般的傾向に基づく<b>推定再現</b>。本番では対話型コンポーネントが含まれる場合があると公式に明記）。
+  ④配点比率（D1:30–35%／D2:40–45%／D3:20–25%）に準拠して出題しています。
+</div>
+
+<!-- ================= 第1回 ================= -->
+<div class="dayblock" id="day1">
+<h2 class="day">第1回（2026年7月27日）<span class="cnt">全39問｜配分：ドメイン1×13問／ドメイン2×17問／ドメイン3×9問（本番比率に準拠）</span></h2>
+<div id="quiz-day1"></div>
+</div>
+
+<div class="gradebar">
+  <button onclick="grade()">採点する</button>
+  <span class="score" id="scorebox">未採点</span>
+  <span style="font-size:12px; opacity:.85;">目安：本番合格ライン70%（700/1000点）</span>
+</div>
+
+<footer>
+  AB-620 出題編｜2026年7月27日 第1回作成｜準拠：公式Study Guide（updated 2026-06-24）<br>
+  問題はAIによる想定問題であり、実際の試験問題の転載ではありません。実問題の再現を保証するものではありません。
+</footer>
+</div>
+
+<script>
+// ======== 問題データ（毎回このQUESTIONSに配列を追加していく） ========
+// type: "single"=択一 / "multi"=複数選択 / "yn"=各記述にはい/いいえ
+const DAY1 = [
+ // ---------- ドメイン1 (13問) ----------
+ {d:"D1", type:"single",
+  q:"顧客向けWebサイトに埋め込むエージェントで、Microsoft Entra ID によるサインインを必須にしたい。エージェントの認証設定として選択すべきものはどれか。",
+  en:"An agent embedded in a public website must require Entra ID sign-in. Which authentication option should you configure?",
+  opts:["No authentication","Authenticate with Microsoft","Authenticate manually（Entra ID）","チャネル側の設定のみで対応する"],
+  a:[2],
+  exp:"Authenticate with Microsoft は Teams/M365 Copilot チャネル専用。Webサイト等の他チャネルでEntra ID認証を使うには「Authenticate manually」でEntra ID（またはOAuth2汎用）を構成する。"},
+ {d:"D1", type:"single",
+  q:"「Authenticate with Microsoft」（既定の認証）で公開したエージェントが動作するチャネルはどれか。",
+  en:"On which channels does an agent configured with 'Authenticate with Microsoft' work?",
+  opts:["すべてのチャネル","Teams と Microsoft 365 Copilot のみ","カスタムWebサイトのみ","電話（音声）チャネルのみ"],
+  a:[1],
+  exp:"既定の「Authenticate with Microsoft」はTeams/M365 Copilotチャネルでのみ動作（自動SSO）。他チャネルへ公開するには手動認証か認証なしへの変更が必要。頻出の制約知識。"},
+ {d:"D1", type:"single",
+  q:"経費データを照会するツールについて、監査要件により「各利用者が自分の権限の範囲でのみデータにアクセスできること」を保証したい。ツールの接続（資格情報）はどう構成すべきか。",
+  en:"Each user must access data only within their own permissions. How should the tool's connection be configured?",
+  opts:["作成者（メーカー）の資格情報を全員で共用する","エンドユーザー自身の資格情報で認証させる","サービスアカウントの資格情報を埋め込む","認証を無効化する"],
+  a:[1],
+  exp:"エンドユーザー認証（end user credentials）なら各利用者本人の権限で実行され、最小特権と監査性が保てる。作成者接続の共用は全員が作成者権限で実行される（権限昇格リスク）。"},
+ {d:"D1", type:"yn",
+  q:"エージェントのセキュリティとガバナンスについて、各記述が正しいか判定せよ。",
+  en:"For each statement about agent security and governance, select Yes or No.",
+  sts:[
+    {s:"エージェントが使用できるコネクタは、Power Platform管理センターのDLPポリシーで統制できる", a:true},
+    {s:"本番用エージェントは既定（Default）環境に配置することが推奨される", a:false},
+    {s:"エージェントの共有では、閲覧のみ許可するか共同編集を許可するかを分けて設定できる", a:true}
+  ],
+  exp:"DLPはPPACで構成しエージェントのコネクタ利用を統制する。既定環境は全ユーザーが利用でき統制困難なため本番用途は専用環境が推奨。共有はユーザー（利用のみ）／共同所有者等の粒度がある。"},
+ {d:"D1", type:"single",
+  q:"エージェントが返金処理を実行する前に、必ずマネージャーの承認を得るようにしたい。エージェントフローでどのように実装すべきか。",
+  en:"A refund must be approved by a manager before the agent processes it. What should you implement?",
+  opts:["承認（Approvals）の「開始して承認を待機」アクションをフローに追加する","メッセージノードで「承認してください」と表示する","フローの再試行ポリシーを構成する","トピックの説明に承認が必要と書く"],
+  a:[0],
+  exp:"Human-in-the-loopは Approvals コネクタの「開始して承認を待機（Start and wait for an approval）」で実装し、承認結果（Approve/Reject）で分岐させる。承認者はTeams/Outlook/承認センターで対応できる。"},
+ {d:"D1", type:"single",
+  q:"エージェントフロー（agent flow）とPower Automateクラウドフローの違いとして最も正しいものはどれか。",
+  en:"Which statement correctly describes agent flows compared to Power Automate cloud flows?",
+  opts:["エージェントフローは同じデザイナー基盤だが、Copilot Studio内で作成・管理され、Copilot Studioの消費（メッセージ/クレジット）で課金される","エージェントフローはコードでのみ作成できる","エージェントフローはコネクタを使用できない","両者に違いはない"],
+  a:[0],
+  exp:"エージェントフローはPower Automateと同じデザイナー技術だが、Copilot Studio内の資産としてCopilot Studioの消費モデルで動く。Power Automateの追加ライセンス購入が不要な点が特徴。"},
+ {d:"D1", type:"single",
+  q:"エージェントフローの処理結果（注文番号）をエージェントの会話に返すために、フローの最後に追加すべきアクションはどれか。",
+  en:"Which action returns a value from an agent flow back to the agent?",
+  opts:["Respond to the agent（エージェントに応答する）","Send an HTTP request","Approvals","Compose（作成）"],
+  a:[0],
+  exp:"「When an agent calls the flow」トリガーで入力を受け、「Respond to the agent」で出力パラメーターを返す。返された値はトピック側で変数として利用できる。"},
+ {d:"D1", type:"single",
+  q:"エージェントフロー内のAPI呼び出しアクションが失敗した場合にのみ、管理者へ通知メールを送るようにしたい。通知アクションに構成すべき設定はどれか。",
+  en:"An admin must be emailed only when a previous action fails. What should you configure on the email action?",
+  opts:["再試行ポリシー","実行条件の構成（Configure run after）で「失敗した場合」を選択","入力パラメーターの追加","トリガー条件"],
+  a:[1],
+  exp:"「実行条件の構成（Configure run after）」で前のアクションが「失敗した/タイムアウトした」場合に実行、を選ぶ。Scope（スコープ）と組み合わせるとTry-Catchパターンになる。"},
+ {d:"D1", type:"single",
+  q:"生成型回答が時々不正確な情報を返すため、確実性の高い場合のみ回答させたい。生成型回答ノードで調整すべき設定はどれか。",
+  en:"You need the agent to answer only when highly confident. What should you adjust?",
+  opts:["コンテンツモデレーションレベルを High に上げる","モデレーションレベルを Low に下げる","知識ソースをすべて削除する","会話開始トピックを無効化する"],
+  a:[0],
+  exp:"モデレーションレベルを高くするほど関連性の低い（根拠の弱い）回答が抑制され、正確性が上がる（代わりに回答できないケースが増える）。責任あるAI関連の定番論点。"},
+ {d:"D1", type:"single",
+  q:"「製品保証」トピックでは、エージェント全体の知識ではなく保証規程PDFのみを根拠に回答させたい。どう構成すべきか。",
+  en:"A topic must answer only from a specific knowledge source. What should you do?",
+  opts:["エージェントの指示（instructions）に希望を書く","トピック内の生成型回答ノードで、データソースとして保証規程の知識のみを指定する","保証規程を削除する","チャネルを変更する"],
+  a:[1],
+  exp:"知識はノード単位でスコープできる。生成型回答ノードの「データソース」で特定の知識ソースだけを選択すれば、そのトピックでは指定ソースのみから回答する。"},
+ {d:"D1", type:"single",
+  q:"HTTP要求を送信ノードで外部APIのJSON応答を受け取り、後続ノードで値を使いたい。応答の格納方法として正しいものはどれか。",
+  en:"How should you capture a JSON response from the Send HTTP request node for later use?",
+  opts:["応答は自動的に画面表示されるため何もしない","応答データの種類をJSONにし、サンプルJSONからスキーマを生成して変数に保存する","応答は使用できない","メッセージノードに直接貼り付ける"],
+  a:[1],
+  exp:"HTTP要求ノードでは応答の種類（JSON）を選び、サンプル応答からスキーマを生成して変数に格納する。以後 Topic.変数.プロパティ の形でアクセスできる。"},
+ {d:"D1", type:"single",
+  q:"アダプティブカードに、会話中に取得した変数（ユーザー名や注文情報）を動的に埋め込みたい。使用すべき方法はどれか。",
+  en:"How do you bind runtime variables into an adaptive card?",
+  opts:["カードのJSON編集を数式（Power Fx）モードに切り替えて変数を組み込む","カードには静的な値しか使えない","チャネルの設定で変数を渡す","環境変数を直接編集する"],
+  a:[0],
+  exp:"アダプティブカードのノードでJSON編集を数式モードに切り替えると、Power Fx（レコード式やJSON()等）でトピック/グローバル変数をカードに動的バインドできる。"},
+ {d:"D1", type:"yn",
+  q:"Copilot Studio の変数について、各記述が正しいか判定せよ。",
+  en:"For each statement about variables, select Yes or No.",
+  sts:[
+    {s:"Global. プレフィックスの変数は会話全体（トピックをまたいで）値を保持する", a:true},
+    {s:"System.User 系の変数には、認証済みユーザーの表示名などが格納される", a:true},
+    {s:"トピック変数は既定で、他のすべてのトピックから自動的に参照できる", a:false}
+  ],
+  exp:"グローバル変数（Global.）は会話全体で有効。System.User.* は認証時にユーザー情報を保持。トピック変数は既定でそのトピック内のみ有効で、他トピックへは入力/出力の受け渡し設定が必要。"},
+
+ // ---------- ドメイン2 (17問) ----------
+ {d:"D2", type:"single",
+  q:"ServiceNow のナレッジ記事を社内エージェントの知識として検索・回答に使わせたい（記事の作成・更新などの操作は不要）。最も適切な統合方式はどれか。",
+  en:"ServiceNow knowledge articles must be searchable as agent knowledge (read-only). What should you use?",
+  opts:["computer use で ServiceNow の画面を操作する","Copilotコネクタ（Graphコネクタ）でデータを取り込み、知識ソースとして追加する","HTTP要求ノードで毎回全記事を取得する","A2A プロトコル"],
+  a:[1],
+  exp:"検索型（読み取り）の知識化はCopilotコネクタが定石。リアルタイムの操作（チケット起票等）が必要な場合はコネクタ/APIツールを使う。この「知識＝コネクタ取込み／操作＝ツール」の対比が最頻出。"},
+ {d:"D2", type:"single",
+  q:"Copilotコネクタで取り込んだ外部データについて、「ユーザーが元システムで閲覧権限を持つデータのみ検索結果に出す」ためにコネクタ構成で重要な要素はどれか。",
+  en:"What ensures users only see external items they are permitted to view?",
+  opts:["アクセス許可（ACL）のマッピングを構成する","全アイテムを全員に公開する","データを暗号化しない","接続を毎日再作成する"],
+  a:[0],
+  exp:"Copilotコネクタは取込み時にアイテムごとのACLをマッピングでき、検索・Copilot参照時に元システムの権限を尊重させられる。"},
+ {d:"D2", type:"single",
+  q:"データサイエンスチームが構築済みの Azure AI Search のベクトルインデックスを、エージェントの回答根拠として使いたい。どうすべきか。",
+  en:"You must use an existing Azure AI Search index as grounding data. What should you do?",
+  opts:["インデックスをExcelにエクスポートしてアップロードする","知識ソースの追加で Azure AI Search を選択し、接続情報を構成してインデックスを指定する","SharePointに移行する","computer use で検索画面を操作する"],
+  a:[1],
+  exp:"Azure AI Search は知識ソースとして直接追加できる（エンドポイント・認証・インデックス指定）。構築済みの高精度インデックスを活かすRAG構成の定石。"},
+ {d:"D2", type:"single",
+  q:"APIもコネクタも提供されていないレガシーWebシステムへのデータ入力作業を、エージェントに自動化させたい。使用すべき機能はどれか。",
+  en:"A legacy web system has no API or connector. Which capability automates data entry?",
+  opts:["REST APIツール","カスタムコネクタ","computer use（コンピューター操作）","Azure AI Search"],
+  a:[2],
+  exp:"computer use はUIを画面認識＋推論で操作する機能で、API/コネクタが無いシステムの自動化が主用途。APIがあるならAPI統合が優先——という判断込みで問われる。"},
+ {d:"D2", type:"yn",
+  q:"computer use について、各記述が正しいか判定せよ。",
+  en:"For each statement about computer use, select Yes or No.",
+  sts:[
+    {s:"実行中の操作履歴（スクリーンショットや推論過程）を確認して監視できる", a:true},
+    {s:"画面レイアウトが少し変わると、固定セレクター方式のため必ず失敗する", a:false},
+    {s:"APIが提供されているシステムでも、常にcomputer useを優先すべきである", a:false}
+  ],
+  exp:"computer useは実行の様子（画面・推論）を追跡・監視できる。推論ベースで画面変化にある程度適応する（固定セレクター方式ではない）。APIがあるならAPI統合が原則で、computer useは最終手段。"},
+ {d:"D2", type:"single",
+  q:"MCP（Model Context Protocol）が標準化するものとして最も正しい記述はどれか。",
+  en:"What does the Model Context Protocol standardize?",
+  opts:["エージェント同士の相互通信","AIエージェントへのツールやリソース（コンテキスト）の提供方法","データベースのスキーマ定義","ネットワークルーティング"],
+  a:[1],
+  exp:"MCPはエージェント（クライアント）にツール・リソースを標準的に公開するプロトコル。エージェント同士の連携標準はA2A。この対比が最重要。"},
+ {d:"D2", type:"single",
+  q:"Copilot Studio でリモートMCPサーバーをツールとして追加する際に使用される転送方式はどれか。",
+  en:"Which transport is used to connect Copilot Studio to a remote MCP server?",
+  opts:["FTP","Streamable HTTP","SMTP","名前付きパイプのみ"],
+  a:[1],
+  exp:"Copilot StudioのMCP統合はStreamable HTTPによるリモートMCPサーバー接続。認証（APIキー/OAuth等）を構成し、内部的にはコネクタ基盤上で動作するためDLP統制も可能。"},
+ {d:"D2", type:"single",
+  q:"社内プラットフォームチームが提供するツール群は頻繁に追加・変更される。エージェント側の構成変更なしで常に最新のツール群を利用できるようにしたい。最適な方式はどれか。",
+  en:"Tools change frequently and agents must always see the latest set without reconfiguration. What should you use?",
+  opts:["ツールごとにHTTP要求ノードを作り直す","MCPサーバーとして公開し、エージェントにMCPツールとして追加する","毎回エージェントを再作成する","トピックをコピーして配布する"],
+  a:[1],
+  exp:"MCPはサーバー側が公開するツール一覧をエージェントが動的に取得するため、サーバー側の追加・変更が自動反映される。複数エージェントでの共有にも適する。"},
+ {d:"D2", type:"single",
+  q:"MCP と A2A プロトコルの役割の違いとして正しいものはどれか。",
+  en:"Which statement correctly contrasts MCP and the A2A protocol?",
+  opts:["MCP＝エージェントとツールの接続標準、A2A＝エージェント同士の連携標準","MCP＝エージェント同士の連携標準、A2A＝ツール接続標準","両方ともデータ暗号化の標準","両方ともUI記述言語"],
+  a:[0],
+  exp:"MCP＝agent-to-tool、A2A＝agent-to-agent。A2AではエージェントがAgent Card（能力メタデータ）を公開し、他のエージェントがタスクを依頼できる。"},
+ {d:"D2", type:"single",
+  q:"他社がLangGraphで構築・ホストしているエージェントに、Copilot Studio のエージェントからタスクを依頼して結果を受け取りたい。使用すべき標準はどれか。",
+  en:"A Copilot Studio agent must delegate tasks to an external agent built with another framework. What should you use?",
+  opts:["A2A（Agent2Agent）プロトコル","DLPポリシー","環境変数","Exact match評価"],
+  a:[0],
+  exp:"フレームワーク・ベンダーをまたぐエージェント間連携はA2Aプロトコル。Copilot Studioのマルチエージェント機能はA2Aによる外部エージェント統合をサポートする。"},
+ {d:"D2", type:"multi",
+  q:"マルチエージェント構成で、メインエージェントから子エージェントへの委任（ルーティング）精度を高める方法として適切なものを2つ選べ。",
+  en:"Select two ways to improve task delegation accuracy to connected agents.",
+  opts:["各エージェントの説明（description）を役割が明確に伝わるよう具体的に書く","子エージェントの担当範囲が重複しないよう責務を分割する","すべての機能を1つの巨大エージェントに統合する","説明文を空欄にする"],
+  a:[0,1],
+  exp:"オーケストレーターは名前・説明文を手がかりに委任先を決める。説明の明確化と責務の分割が定石。単一巨大エージェント化はマルチエージェント設計の否定であり誤り。"},
+ {d:"D2", type:"single",
+  q:"AIチームが Microsoft Foundry（Azure AI Foundry）の Agent Service で構築した高度な分析エージェントを、既存のTeams向けCopilot Studioエージェントから利用させたい。どうすべきか。",
+  en:"A Foundry agent must be used from an existing Copilot Studio agent. What should you do?",
+  opts:["Foundryエージェントを接続エージェント（子エージェント）として追加する","Foundryエージェントを手動で書き写す","computer useでFoundryの画面を操作する","保持ポリシーを構成する"],
+  a:[0],
+  exp:"Copilot StudioはFoundryのエージェントをマルチエージェント構成の接続エージェントとして統合できる。プロコード（Foundry）×ローコード（Copilot Studio）の連携が本試験の中核シナリオ。"},
+ {d:"D2", type:"single",
+  q:"Microsoft Fabric の Lakehouse にある販売データについて、営業部門が Teams のエージェントで自然言語の質問（「先月の地域別売上は？」等）に答えられるようにしたい。最適な構成はどれか。",
+  en:"Sales users must ask natural-language questions over Fabric data via a Teams agent. What should you integrate?",
+  opts:["Fabricのデータエージェント（data agent）を作成し、Copilot Studioエージェントに統合する","販売データを全件PDF化して知識に追加する","メッセージノードに集計値をハードコードする","Slackチャネルを追加する"],
+  a:[0],
+  exp:"Fabricデータエージェントは Lakehouse/Warehouse/セマンティックモデルへの自然言語Q&Aを担う。これをCopilot Studioの接続エージェントとして統合すると、チャットから全社データ分析にアクセスできる。"},
+ {d:"D2", type:"single",
+  q:"社内で開発済みのカスタムコネクタをエージェントのツールとして追加した。オーケストレーターが適切な場面でこのツールを選択できるようにするために最も重要なものはどれか。",
+  en:"What most influences whether the orchestrator selects a custom connector tool at the right time?",
+  opts:["コネクタのアイコンの色","ツールとパラメーターの説明文（description）を明確に記述すること","コネクタの作成日時","環境の名前"],
+  a:[1],
+  exp:"生成オーケストレーションはツール・入力の説明文を根拠にツール選択とスロット充填を行う。説明文の品質がそのまま動作精度になる——AB-620全体を貫く重要原則。"},
+ {d:"D2", type:"single",
+  q:"OpenAPI（Swagger）仕様が提供されている社内REST APIを、コネクタを作らずに素早くエージェントのツールにしたい。どうすべきか。",
+  en:"You must quickly add an internal REST API with an OpenAPI spec as a tool. What should you do?",
+  opts:["ツールの追加で「REST API」を選び、OpenAPI仕様ファイルをアップロードして認証と操作を構成する","APIを手作業で毎回呼び出す","APIをMCPサーバーに書き換えるまで待つ","Fabricに移行する"],
+  a:[0],
+  exp:"REST APIツールはOpenAPI仕様（JSON/YAML）の取込みで作成できる軽量統合。環境全体で再利用・DLP統制したい場合はカスタムコネクタ化を選ぶ、という使い分けも押さえる。"},
+ {d:"D2", type:"single",
+  q:"文書要約に使うプロンプトツールで、既定モデルではなく自社でファインチューニングしたモデルを使用したい。どうすべきか。",
+  en:"A prompt tool must use a fine-tuned model instead of the default model. What should you do?",
+  opts:["プロンプトビルダーのモデル選択で、Foundryモデルカタログから対象モデル（BYOM）を選択する","モデルは変更できない","エージェントを英語で作り直す","DLPポリシーを削除する"],
+  a:[0],
+  exp:"プロンプトビルダーはFoundry（Azure AI Foundry）モデルカタログのモデルを選択できる（bring your own model）。ファインチューニング済みモデルの活用が典型シナリオ。Azure側のデプロイと接続が前提。"},
+ {d:"D2", type:"single",
+  q:"エージェントの詳細なテレメトリ（トピック起動、エラー等）を Azure 上で長期保存し、KQL でカスタム分析やアラートを構成したい。どうすべきか。",
+  en:"You need custom KQL analytics and alerts over agent telemetry. What should you configure?",
+  opts:["エージェント設定で Application Insights の接続文字列を構成する","Copilot Studio内の分析ページだけを使う","メッセージノードにログを表示する","保持ラベルを適用する"],
+  a:[0],
+  exp:"Application Insights接続（接続文字列を構成）でテレメトリをAzure Monitorに送信でき、KQL分析・アラート・ダッシュボードが可能になる。組み込み分析で不足する要件の定番解。"},
+
+ // ---------- ドメイン3 (9問) ----------
+ {d:"D3", type:"single",
+  q:"FAQエージェントの回答は毎回言い回しが変わる。回答品質（正確性・関連性）を自動評価するテストを構成したい。選択すべき評価方法はどれか。",
+  en:"Responses vary in wording each time. Which evaluation method should you choose?",
+  opts:["Exact match（完全一致）","General quality（LLMによる品質判定）","手動テストのみ","評価は不可能"],
+  a:[1],
+  exp:"言い回しが変動する生成型回答にはLLMが品質を判定するGeneral quality。完全一致（Exact match）は数値・コード・定型句など答えが一意な場合に使う。この使い分けが最頻出。"},
+ {d:"D3", type:"single",
+  q:"「社員番号を入力すると所属部署コードを返す」機能のテストでは、回答が期待値と一字一句一致することを検証したい。選択すべき評価方法はどれか。",
+  en:"The answer must match the expected value exactly. Which evaluation method should you use?",
+  opts:["General quality","Exact match（完全一致）","AIによるテスト生成","Application Insights"],
+  a:[1],
+  exp:"コード・数値など一意の正解はExact match。文字単位で一致すれば合格、少しでも違えば不合格という決定的な検証に向く。"},
+ {d:"D3", type:"single",
+  q:"期待回答を手作業で用意する時間がない。エージェントの品質を素早く確認するために、エージェント評価機能で利用できるものはどれか。",
+  en:"Without manually authoring expected answers, how can you quickly assess agent quality?",
+  opts:["エージェントの知識やメタデータからAIにテストクエリを自動生成させる","テストは必ず全件手作業で作る必要がある","本番ユーザーに直接試させる","チャネルを増やす"],
+  a:[0],
+  exp:"エージェント評価はAIによるテストクエリの自動生成に対応しており、知識ソース・メタデータから質問を生成して品質を素早く可視化できる。"},
+ {d:"D3", type:"yn",
+  q:"エージェントのテストと評価について、各記述が正しいか判定せよ。",
+  en:"For each statement about testing and evaluation, select Yes or No.",
+  sts:[
+    {s:"エージェント評価（Agent Evaluation）はCopilot Studio内でテストセットの作成から実行・結果確認まで行える", a:true},
+    {s:"エージェントの変更後にテストセットを再実行すれば、品質の劣化（回帰）を検知できる", a:true},
+    {s:"テストパネル（Test your agent）を使えば、公開前の動作確認は不要である", a:false}
+  ],
+  exp:"評価機能は作成→方法選択→実行→結果レビューまで一貫して提供。回帰テストとしての再実行が推奨運用。テストパネルは対話的な確認手段であり、公開前確認そのものが不要になるわけではない。"},
+ {d:"D3", type:"single",
+  q:"マネージド（管理型）ソリューションとアンマネージド（非管理型）ソリューションの使い分けとして正しいものはどれか。",
+  en:"Which statement correctly describes managed vs unmanaged solutions?",
+  opts:["開発環境ではアンマネージド、テスト/本番環境へはマネージドとして展開する","本番環境ではアンマネージドを使う","マネージドは開発専用である","両者に違いはない"],
+  a:[0],
+  exp:"開発＝アンマネージド（編集可能）、配布先＝マネージド（原則編集不可・整合性維持）がALMの原則。パイプラインでの展開もこの前提で動く。"},
+ {d:"D3", type:"single",
+  q:"新しいエージェント開発プロジェクトを開始する。ALMのベストプラクティスとして最初に行うべきことはどれか。",
+  en:"What should you do first, following ALM best practices?",
+  opts:["既定のソリューションの中で直接エージェントを作成する","カスタム発行者を設定したカスタムソリューションを作成し、その中でエージェントを作成する","本番環境で直接開発する","エージェント完成後に考える"],
+  a:[1],
+  exp:"最初からカスタムソリューション＋カスタム発行者（publisher）内で作成するのがベストプラクティス。既定ソリューション・既定発行者や後からの移動は移送・管理の問題を生む。既存エージェントは「既存を追加」でソリューションに追加できる。"},
+ {d:"D3", type:"single",
+  q:"エージェントが参照する SharePoint サイトのURLが開発環境と本番環境で異なる。ハードコードを避けて環境ごとに切り替えるには何を使うべきか。",
+  en:"A SharePoint URL differs between dev and prod. What should you use to avoid hardcoding?",
+  opts:["環境変数（environment variables）をソリューションに含め、展開先で値を設定する","トピックにURLを直接記述する","環境ごとに別のエージェントを手作りする","グローバル変数に固定値を入れる"],
+  a:[0],
+  exp:"環境変数は環境ごとに値を差し替えられる構成値。ソリューションで移送し、展開先で本番値を設定する。シークレットはAzure Key Vault参照も可能。"},
+ {d:"D3", type:"single",
+  q:"開発→テスト→本番の3環境へ、エージェントを含むソリューションをUI操作で一貫して展開できるようにしたい。使用すべき機能はどれか。",
+  en:"You need UI-driven deployments across dev, test, and prod. What should you use?",
+  opts:["Power Platform パイプライン（Pipelines）","手動エクスポート/インポートのみ","メール添付でソリューションを送る","環境を1つに統合する"],
+  a:[0],
+  exp:"Power Platformパイプラインはホスト環境にステージ（Dev→Test→Prod）を定義し、作成者がUIから一貫した展開を実行できるALM機能。手動エクスポート/インポートより統制・再現性に優れる。"},
+ {d:"D3", type:"single",
+  q:"パイプラインでの本番展開前に、必ずIT部門の承認を挟みたい。どのように実現すべきか。",
+  en:"Production deployments must require IT approval. How should you implement this?",
+  opts:["パイプラインを拡張し、展開イベントに承認付きのPower Automateフローを紐付ける（承認されるまで展開を保留）","口頭で周知する","本番環境の名前を変更する","承認は実現できない"],
+  a:[0],
+  exp:"パイプラインはDataverseのイベントを介して拡張でき、展開要求時に承認フローを実行し承認後に展開を続行させるゲートを構成できる（delegated deployments等）。「拡張（extend）」はStudy Guideに明記された論点。"}
+];
+
+const QUESTIONS = [{day:"第1回", list:DAY1, mount:"quiz-day1"}];
+
+// ======== 描画（複数回セットに対応：通し番号で一意化） ========
+let GIDX = 0;
+const ALL = [];
+QUESTIONS.forEach(set=>{
+  const root = document.getElementById(set.mount);
+  set.list.forEach(qd=>{
+    const g = GIDX++;
+    ALL.push(qd);
+    const div = document.createElement("div");
+    div.className = "q"; div.dataset.idx = g;
+    const domName = {D1:"ドメイン1：計画と構成", D2:"ドメイン2：統合と拡張", D3:"ドメイン3：テストと管理"}[qd.d];
+    const typName = {single:"択一", multi:"複数選択", yn:"はい/いいえ"}[qd.type];
+    let body = `<div class="qhead"><span class="dom">${domName}</span><span class="typ">${typName}</span>問${g+1}<span class="mark o">〇</span><span class="mark x">✕</span></div>
+      <div class="stem">${qd.q}<span class="en">EN: ${qd.en}</span></div>`;
+    if(qd.type==="yn"){
+      body += qd.sts.map((st,j)=>`
+        <div class="ynrow"><span class="st">${st.s}</span>
+          <label><input type="radio" name="q${g}_${j}" value="1">はい</label>
+          <label><input type="radio" name="q${g}_${j}" value="0">いいえ</label>
+        </div>`).join("");
+    }else{
+      const t = qd.type==="multi" ? "checkbox" : "radio";
+      body += `<div class="opts">` + qd.opts.map((o,j)=>`
+        <label><input type="${t}" name="q${g}" value="${j}">${String.fromCharCode(65+j)}. ${o}</label>`).join("") + `</div>`;
+    }
+    body += `<div class="exp" id="exp${g}"><span class="ans">正解と解説：</span><span id="expans${g}"></span> ${qd.exp}</div>`;
+    div.innerHTML = body;
+    root.appendChild(div);
+  });
+});
+
+// ======== 採点（全収録回を一括採点） ========
+function grade(){
+  let correct = 0, answered = 0;
+  ALL.forEach((qd,g)=>{
+    const div = document.querySelector(`.q[data-idx="${g}"]`);
+    let ok = false, any = false, ansText = "";
+    if(qd.type==="yn"){
+      ok = true; any = true;
+      qd.sts.forEach((st,j)=>{
+        const sel = document.querySelector(`input[name="q${g}_${j}"]:checked`);
+        if(!sel){ any = false; ok = false; return; }
+        if((sel.value==="1") !== st.a) ok = false;
+      });
+      ansText = qd.sts.map(st=>(st.a?"はい":"いいえ")).join(" / ");
+    }else{
+      const sels = [...document.querySelectorAll(`input[name="q${g}"]:checked`)].map(x=>+x.value).sort((a,b)=>a-b);
+      any = sels.length>0;
+      ok = any && JSON.stringify(sels)===JSON.stringify([...qd.a].sort((a,b)=>a-b));
+      ansText = qd.a.map(x=>String.fromCharCode(65+x)).join(", ");
+    }
+    if(any) answered++;
+    if(ok) correct++;
+    div.classList.remove("correct","wrong");
+    div.classList.add(ok?"correct":"wrong");
+    document.getElementById("exp"+g).style.display="block";
+    document.getElementById("expans"+g).textContent = "【"+ansText+"】";
+  });
+  const pct = Math.round(correct/ALL.length*100);
+  const pass = pct>=70 ? "🎉 合格ライン到達（70%以上）" : "▲ 合格ラインまであと"+(70-pct)+"pt";
+  document.getElementById("scorebox").innerHTML =
+    `結果：<b>${correct} / ${ALL.length} 問正解（${pct}%）</b>｜回答済 ${answered}問｜${pass}`;
+  document.querySelector(".q.wrong")?.scrollIntoView({behavior:"smooth", block:"center"});
+}
+</script>
+</body>
+</html>

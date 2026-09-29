@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB-620 解説編（網羅的試験対策）</title>
+<style>
+  :root{
+    --navy:#2a1a4a; --purple:#6b3fa0; --lightpurple:#f3ecfb; --border:#d9d2e6;
+    --bg:#f8f7fb; --card:#fff; --text:#2a2333; --muted:#6b5f7c;
+    --hi:#c62828; --mid:#e65100; --lo:#616161; --blue:#0f6cbd;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Yu Gothic UI","Meiryo",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; font-size:15px;}
+  .wrap{max-width:1020px; margin:0 auto; padding:24px 16px 80px;}
+  header.hero{background:linear-gradient(135deg,#2a1a4a,#6b3fa0); color:#fff; border-radius:12px; padding:32px; margin-bottom:22px;}
+  header.hero h1{font-size:25px; margin-bottom:6px;}
+  header.hero .sub{opacity:.92; font-size:13.5px;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:18px;}
+  h2.domh{background:var(--navy); color:#fff; padding:12px 18px; border-radius:8px; font-size:18px; margin:34px 0 14px;}
+  h2.domh .w{float:right; font-size:13px; background:rgba(255,255,255,.18); padding:2px 10px; border-radius:10px;}
+  h3.sub{color:var(--purple); border-left:5px solid var(--purple); padding-left:10px; font-size:16.5px; margin:26px 0 10px;}
+  h4{color:var(--navy); font-size:14.5px; margin:16px 0 6px;}
+  p{margin-bottom:10px;}
+  ul,ol{margin:0 0 12px 22px;}
+  li{margin-bottom:5px;}
+  table{border-collapse:collapse; width:100%; margin:10px 0 16px; font-size:13.5px; background:#fff;}
+  th,td{border:1px solid var(--border); padding:7px 10px; vertical-align:top;}
+  th{background:var(--lightpurple); color:var(--navy); white-space:nowrap;}
+  .lv{display:inline-block; font-size:11.5px; font-weight:bold; padding:1px 9px; border-radius:10px; color:#fff; margin-left:8px; vertical-align:middle;}
+  .lv.hi{background:var(--hi);} .lv.mid{background:var(--mid);} .lv.lo{background:var(--lo);}
+  .point{background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:10px 14px; margin:10px 0; font-size:13.5px;}
+  .point b.t{color:#e65100;}
+  .warn{background:#fce4ec; border:1px solid #f8bbd0; border-radius:8px; padding:10px 14px; margin:10px 0; font-size:13.5px;}
+  .link{font-size:12.5px; color:var(--muted); margin:4px 0 12px;}
+  a{color:var(--blue);}
+  code{background:#efeaf6; padding:1px 6px; border-radius:4px; font-size:13px; font-family:Consolas,monospace;}
+  .toc{columns:2; column-gap:30px; font-size:13.5px;}
+  .toc li{break-inside:avoid;}
+  footer{margin-top:40px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:12px;}
+  @media (max-width:640px){ header.hero{padding:20px 16px;} .toc{columns:1;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>AB-620 解説編（網羅的試験対策）</h1>
+  <div class="sub">Exam AB-620: Designing and Building Integrated AI Solutions in Copilot Studio<br>
+  取得資格：<b>Microsoft Certified: AI Agent Builder Associate</b>（中級／Associate）<br>
+  本書は公式Study Guide（2026年6月24日更新版）の全サブスキルを網羅し、各項目に<b>出題可能性レベル（高・中・低）</b>を付した解説書です。長くなる詳細はMicrosoft Learnリンクを併記しています。</div>
+</header>
+
+<div class="card">
+  <h2 style="font-size:17px; color:var(--navy); margin-bottom:8px;">目次</h2>
+  <ol class="toc">
+    <li><a href="#exam-info">試験概要・受験情報</a></li>
+    <li><a href="#d1">ドメイン1：エージェントソリューションの計画と構成（30–35%）</a>
+      <ul><li>1-1. エージェントソリューションの計画</li><li>1-2. エージェントフローの作成と監視</li><li>1-3. トピックの構成</li></ul></li>
+    <li><a href="#d2">ドメイン2：エージェントの統合と拡張（40–45%・最大配点）</a>
+      <ul><li>2-1. エンタープライズ知識ソースへの接続</li><li>2-2. エージェントへのツール追加</li><li>2-3. マルチエージェント連携</li><li>2-4. Azureとの統合</li></ul></li>
+    <li><a href="#d3">ドメイン3：エージェントのテストと管理（20–25%）</a>
+      <ul><li>3-1. エージェントパフォーマンスの評価</li><li>3-2. ALM（アプリケーションライフサイクル管理）</li></ul></li>
+    <li><a href="#resources">公式学習リソース</a></li>
+    <li><a href="#notes">情報源と信頼度に関する注記</a></li>
+  </ol>
+</div>
+
+<!-- ================= 試験概要 ================= -->
+<div class="card" id="exam-info">
+  <h3 class="sub" style="margin-top:4px;">試験概要・受験情報</h3>
+  <table>
+    <tr><th>試験コード / 名称</th><td>AB-620: Designing and Building Integrated AI Solutions in Copilot Studio</td></tr>
+    <tr><th>取得資格</th><td>Microsoft Certified: AI Agent Builder Associate（Associate＝中級。毎年、無料オンライン更新試験で更新が必要）</td></tr>
+    <tr><th>提供言語</th><td><b>英語のみ</b>（2026年7月時点。公式ページに「This exam is offered in the following languages: English」と明記。英語以外の母語話者は申請により試験時間30分延長を要求可能）</td></tr>
+    <tr><th>試験時間</th><td><b>120分</b>（監督付き試験。Pearson VUEで受験）</td></tr>
+    <tr><th>合格点</th><td><b>700 / 1000点</b>（スケールドスコア）</td></tr>
+    <tr><th>出題形式</th><td>択一・複数選択・ドラッグ＆ドロップ・シナリオ問題等の一般的形式に加え、公式に「<b>対話型コンポーネント（interactive components）が含まれる場合がある</b>」と明記。問題数は非公開（Associate試験の一般的傾向は40〜60問程度）</td></tr>
+    <tr><th>沿革</th><td>2026年4月21日ベータ開始 → <b>2026年6月GA（一般提供）</b>。Study Guideは2026年6月24日更新。公式Practice Assessmentは2026年7月時点で未提供（GA後8週間以内に提供されるのが通例）</td></tr>
+    <tr><th>出題範囲の原則</th><td>GA機能が中心。ただし<b>広く使われているプレビュー機能も出題され得る</b>と公式に明記（computer use等のプレビュー機能に注意）</td></tr>
+    <tr><th>想定受験者</th><td>Copilot Studioでエンタープライズ向けカスタムエージェントを構築・拡張・統合するプロ開発者／上級ビルダー（ITアプリ開発者・コンサルタント・ISVパートナー）</td></tr>
+    <tr><th>前提知識</th><td>Power Fx、Dataverse、Power Platform環境、Microsoft 365 Copilot、Microsoft Foundry、アダプティブカード。生成AI中級知識（モデル、オーケストレーション、RAG、<b>MCP</b>、<b>A2Aプロトコル</b>）。プロンプトエンジニアリング、REST API、統合パターンの経験</td></tr>
+  </table>
+  <div class="link">公式：<a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-620" target="_blank" rel="noopener">AB-620 Study Guide</a>｜<a href="https://learn.microsoft.com/en-us/credentials/certifications/ai-agent-builder-associate/" target="_blank" rel="noopener">AI Agent Builder Associate 認定ページ</a>｜<a href="https://go.microsoft.com/fwlink/?linkid=2226877" target="_blank" rel="noopener">試験サンドボックス（形式体験デモ）</a></div>
+  <div class="point"><b class="t">AB-900との関係：</b>AB-900は「管理者視点のFundamentals」、AB-620は「開発者視点のAssociate」。AB-620ではCopilot Studioの<b>実装・統合スキルそのもの</b>（ノード構成、接続、認証、ALM）が問われ、管理センターの操作はほぼ問われない。両試験は補完関係にある。</div>
+  <div class="warn"><b>最重要の傾向予測：</b>配点最大（40–45%）はドメイン2「統合と拡張」。特に <b>MCP／A2A／Foundry連携／Fabricデータエージェント／computer use</b> という2025〜2026年の新機能群が本試験の存在意義であり、ここが最も厚く出題されると想定されます。</div>
+</div>
+
+<!-- ================= ドメイン1 ================= -->
+<h2 class="domh" id="d1">ドメイン1：エージェントソリューションの計画と構成<span class="w">30–35%</span></h2>
+
+<h3 class="sub">1-1. エージェントソリューションの計画（Plan an agent solution）</h3>
+
+<h4>エンタープライズシステムとの統合計画<span class="lv hi">出題可能性：高</span></h4>
+<p>要件に応じて統合方式を選定できるかが問われます。判断軸は「既製コネクタの有無 → カスタムコネクタ → MCP → REST API直接呼出し」の順で検討するのが定石です。</p>
+<table>
+  <tr><th>統合方式</th><th>適する場面</th><th>特徴</th></tr>
+  <tr><td>標準コネクタ（1,500種以上）</td><td>ServiceNow、SAP、Salesforce等の主要SaaS</td><td>最速・保守容易。DLPポリシーで統制可能</td></tr>
+  <tr><td>カスタムコネクタ</td><td>コネクタが無い社内API（OpenAPI定義あり）</td><td>環境内で再利用可・認証を一元管理・DLP対象</td></tr>
+  <tr><td>MCPサーバー</td><td>ツール群を動的に提供したい／複数エージェントで共有</td><td>ツール一覧をサーバー側が動的公開。標準プロトコル</td></tr>
+  <tr><td>HTTP要求ノード／REST APIツール</td><td>単発のAPI呼び出し、軽量統合</td><td>トピック内で直接構成。再利用性は低い</td></tr>
+  <tr><td>computer use</td><td>APIもUIコネクタも無いレガシー画面操作</td><td>最終手段。UI自動操作（後述2-2）</td></tr>
+</table>
+
+<h4>ID（アイデンティティ）戦略の計画<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>エージェントの認証方式は3種</b>：①<b>Authenticate with Microsoft</b>（既定。Teams/M365 Copilotチャネル専用、Entra ID自動SSO）、②<b>Authenticate manually</b>（Entra ID v2 または汎用OAuth2プロバイダー。Webサイト等の全チャネル対応、SSO構成可）、③<b>No authentication</b>（匿名＝公開Webサイト向け。組織データに接続する知識・ツールは使用不可になるものが多い）。</li>
+  <li><b>ツール／コネクタ側の資格情報は2方式</b>：<b>ユーザー認証（End user credentials）</b>＝利用者本人の権限で実行（監査性が高く最小特権）／<b>作成者認証（Maker-provided credentials／接続共有）</b>＝作成者の接続を全員が共用（利便性は高いが権限昇格リスク）。シナリオ問題で「誰の権限で実行されるべきか」を選ばせる形式が典型。</li>
+  <li>サービスプリンシパル利用（ALMのパイプライン展開時）も関連論点（3-2参照）。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication" target="_blank" rel="noopener">エンドユーザー認証の構成（MS Learn）</a></div>
+
+<h4>チャネルと展開の計画<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>主要チャネル：<b>Teams + Microsoft 365 Copilot</b>（社内向けの主軸）、<b>デモWebサイト／カスタムWebサイト（埋め込み）</b>、モバイルアプリ、<b>Slack</b>、Facebook、電話（音声/IVR）、メール等。</li>
+  <li>チャネルにより認証の制約が異なる：「Authenticate with Microsoft」は<b>Teams/M365チャネル以外では動作しない</b>→Webサイト公開が要件なら手動認証（Entra ID）へ変更が必要。この組み合わせ問題が頻出想定。</li>
+  <li>M365 Copilotチャネルへの展開は管理者承認（Microsoft 365管理センター）を経る場合がある点、Teams用は「共有→組織のアプリカタログ申請」のフローも押さえる。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels" target="_blank" rel="noopener">チャネルへの公開（MS Learn）</a></div>
+
+<h4>責任あるAI戦略の計画<span class="lv mid">出題可能性：中</span></h4>
+<ul>
+  <li>生成型応答の<b>コンテンツモデレーションレベル</b>（High/Medium/Low）：Highほど関連性の低い回答を抑制（幻覚を減らすが回答率低下）。品質問題への対処として「モデレーションを上げる」が正答になるパターン。</li>
+  <li>透明性：AIであることの開示、引用（出典）表示、フィードバック収集。Microsoftの責任あるAI 6原則（公平性・信頼性と安全性・プライバシーとセキュリティ・包括性・透明性・アカウンタビリティ）。</li>
+  <li>プロンプトインジェクション対策・知識ソースの範囲限定・指示（instructions）でのガードレール記述。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/responsible-ai-overview" target="_blank" rel="noopener">Copilot StudioのFAQと責任あるAI（MS Learn）</a></div>
+
+<h4>セキュリティとガバナンスの考慮事項<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>DLPポリシー</b>（Power Platform管理センター）：使用可能なコネクタをビジネス/非ビジネス/ブロックに分類し、エージェントが使えるコネクタ・知識・チャネルを統制。「特定コネクタの使用を組織的に禁止したい」→DLPが正答。</li>
+  <li><b>環境戦略</b>：開発/テスト/本番の環境分離、既定（Default）環境を本番に使わない、環境グループとルーティング。</li>
+  <li><b>共有制限</b>：エージェントの共有（閲覧者/共同所有者）、管理者による共有制御。</li>
+  <li>データの保存先はDataverse。会話履歴・分析データの保持、顧客管理キー（CMK）等は上位論点。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention" target="_blank" rel="noopener">エージェントのDLP（MS Learn）</a>｜<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance" target="_blank" rel="noopener">セキュリティとガバナンス概要（MS Learn）</a></div>
+
+<h4>再利用可能なエージェントコンポーネントの計画<span class="lv mid">出題可能性：中</span></h4>
+<ul>
+  <li><b>ソリューション</b>に部品（トピック・フロー・環境変数・カスタムコネクタ）を格納して環境間で再利用（3-2と連動）。</li>
+  <li>複数エージェントで共通のトピック／ツール群を使い回す設計（コンポーネントコレクション、テンプレート化、接続エージェント化して共通機能を子エージェントに切り出す設計判断）。</li>
+</ul>
+
+<h4>社内向け／社外向けエージェントの設計<span class="lv hi">出題可能性：高</span></h4>
+<table>
+  <tr><th>観点</th><th>社内向け（internal）</th><th>社外向け（external）</th></tr>
+  <tr><td>チャネル</td><td>Teams / M365 Copilot</td><td>カスタムWebサイト・モバイル・電話</td></tr>
+  <tr><td>認証</td><td>Authenticate with Microsoft（自動SSO）</td><td>手動認証（顧客ID基盤：Entra External ID等）または認証なし</td></tr>
+  <tr><td>知識・ツール</td><td>SharePoint・Graph系知識が利用可</td><td>認証なしの場合、組織データ系知識は不可。公開Webサイト・アップロード文書中心</td></tr>
+  <tr><td>統制</td><td>EDP（企業データ保護）配下</td><td>流量制限・不適切入力対策・セキュアな埋め込み（トークンエンドポイント保護）</td></tr>
+</table>
+
+<h3 class="sub">1-2. エージェントフローの作成と監視（Create and monitor agent flows）</h3>
+
+<h4>エージェントフローの作成<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>エージェントフロー（agent flow）</b>＝Copilot Studio内で作成する自動化フロー。Power Automateクラウドフローと同じデザイナー技術基盤だが、<b>Copilot Studio内で作成・管理され、Power Automateの追加ライセンスではなくCopilot Studioのメッセージ消費（またはCopilotクレジット）で課金</b>される点が最大の相違。</li>
+  <li>作成方法は2つ：①自然言語で説明してAIに下書きさせる（describe it to create it）、②デザイナーで手動構築。</li>
+  <li>トリガー：エージェントから呼び出す（ツールとして）、スケジュール、イベント起動など。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview" target="_blank" rel="noopener">エージェントフローの概要（MS Learn）</a></div>
+
+<h4>Human-in-the-loop（承認あり）フロー<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>Approvals（承認）アクション</b>をフローに追加し、「開始して承認を待機（Start and wait for an approval）」で人間の承認を挟む。承認者はTeams/Outlook/Power Automateの承認センターで承認・拒否。</li>
+  <li>典型シナリオ：「エージェントが返金処理を実行する前にマネージャーの承認を必須にしたい」→ 承認アクション付きエージェントフロー が正答。</li>
+  <li>承認の種類（全員承認/いずれか1人）や、承認結果（Approve/Reject）による条件分岐まで押さえる。</li>
+</ul>
+
+<h4>アクションとコネクタの構成<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>フロー内に各コネクタのアクション（例：Outlookでメール送信、Dataverseに行を追加、SharePointにファイル作成）を追加。接続（connection）の作成と接続参照。</li>
+  <li>エージェントフローをエージェントのツールとして公開するには、フローを保存して<b>「公開」</b>し、エージェント側でツールとして追加する。</li>
+</ul>
+
+<h4>入力・出力パラメーター<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>トリガー「エージェントがフローを呼び出したとき（When an agent calls the flow）」に<b>入力パラメーター</b>（テキスト・数値・ブール等）を定義し、最後に<b>「エージェントに応答する（Respond to the agent）」アクションで出力パラメーター</b>を返す。</li>
+  <li>入出力の<b>説明文（description）</b>はオーケストレーターがスロット充填する際の手がかりになるため、明確に書くことがベストプラクティス。</li>
+</ul>
+
+<h4>フローの監視とエラー処理<span class="lv mid">出題可能性：中</span></h4>
+<ul>
+  <li><b>監視</b>：フローの<b>実行履歴（run history）</b>で成功/失敗/実行時間を確認。失敗した実行を開くと失敗したアクションと入出力を追跡できる。</li>
+  <li><b>エラー処理</b>：アクションの<b>「実行条件の構成（Configure run after）」</b>（前のアクションが失敗した場合/タイムアウトした場合に実行）、<b>スコープ（Scope）を使ったTry-Catchパターン</b>、アクションの<b>再試行ポリシー（retry policy）</b>。失敗時に管理者へ通知メールを送る、といった構成問題が典型。</li>
+</ul>
+
+<h3 class="sub">1-3. トピックの構成（Configure topics）</h3>
+
+<h4>トピックへのエージェントフロー追加／ツール追加<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>トピックの作成キャンバスで<b>ノード追加 →「ツールを呼び出す」</b>からエージェントフロー・プロンプト・コネクタ操作等を呼び出す。フローの入力に トピックの変数を渡し、出力を変数で受けて後続ノードで使用。</li>
+  <li>生成オーケストレーション時はツール単体でも自動起動できるが、<b>手順を厳密に固定したい業務はトピック内に明示的に組み込む</b>——この設計判断も問われ得る。</li>
+</ul>
+
+<h4>応答の書式設定（response formatting）<span class="lv mid">出題可能性：中</span></h4>
+<ul>
+  <li>メッセージノード：Markdown書式、画像・動画、<b>クイック返信（quick replies）</b>、複数バリエーション（ランダム表示）、音声チャネル向けSSML。</li>
+  <li>生成型応答にも書式指示（カスタム指示）を適用可能。</li>
+</ul>
+
+<h4>カスタムプロンプトによる高度な応答<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>プロンプトツール（AI Builderのカスタムプロンプト／プロンプトビルダー）</b>：自然言語の指示＋<b>入力変数</b>（テキスト・画像・ドキュメント）＋<b>Dataverse等のグラウンディングデータ</b>を組み合わせ、モデルに処理させるツール。要約・分類・抽出・文書生成などに使用。</li>
+  <li>出力形式（テキスト/JSON）の指定、温度等の設定、<b>使用モデルの選択</b>（既定モデルのほか、Foundryモデルカタログのモデルを選択可能——2-4参照）。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/ai-builder/create-a-custom-prompt" target="_blank" rel="noopener">カスタムプロンプトの作成（MS Learn）</a></div>
+
+<h4>カスタム知識ソースによる高度な応答<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>知識はエージェント全体だけでなく、<b>生成型回答ノード単位で参照する知識ソースを限定</b>できる（「このトピックでは製品マニュアルのみ検索」等）。エージェント全体の知識検索を無効化し、ノード指定の知識だけ使うことも可能。</li>
+  <li>「トピックAでは知識Xだけから回答させたい」→ 生成型回答ノードのデータソース指定 が正答となる典型パターン。</li>
+</ul>
+
+<h4>HTTP要求の送信・API呼び出し<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>HTTP要求を送信ノード（Send HTTP request）</b>：URL・メソッド（GET/POST等）・ヘッダー・本文を構成し、<b>応答をJSONスキーマ（サンプルJSONから生成）で変数に格納</b>して後続で利用。</li>
+  <li>認証ヘッダーの付与、エラー時の処理（ステータスコード分岐）も関連論点。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-http-node" target="_blank" rel="noopener">HTTP要求ノード（MS Learn）</a></div>
+
+<h4>生成型回答ノード（generative answers node）<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>指定したデータソース（知識）を検索して回答を生成するノード。<b>入力＝ユーザーのクエリ（通常 <code>Activity.Text</code>）</b>、データソース指定、モデレーションレベル、カスタム指示、引用表示。</li>
+  <li>「会話型ブースト（Conversational boosting）」システムトピック＝どのトピックにも一致しない時に生成型回答を返すフォールバック。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-boost-node" target="_blank" rel="noopener">生成型回答ノード（MS Learn）</a></div>
+
+<h4>アダプティブカードの構成<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>メッセージノード／質問ノードに<b>アダプティブカード（JSON）</b>を追加。デザイナー（<a href="https://adaptivecards.microsoft.com/designer" target="_blank" rel="noopener">Adaptive Cards designer</a>）でJSONを作成し貼り付け。</li>
+  <li><b>Power Fx数式モードに切り替えると変数をカードに動的バインド</b>できる（<code>JSON()</code>関数やレコード式でカードを組み立てる）。カードの<code>Action.Submit</code>で入力値をトピック変数として受け取る。</li>
+  <li>Teams等のチャネルでのフォーム入力UIの定石。図面サムネイル表示などリッチ表示にも使用。</li>
+</ul>
+
+<h4>変数の管理<span class="lv hi">出題可能性：高</span></h4>
+<table>
+  <tr><th>種類</th><th>スコープ／記法</th><th>用途</th></tr>
+  <tr><td>トピック変数</td><td><code>Topic.varName</code>（そのトピック内）</td><td>質問ノードの回答格納等。入力/出力として他トピックと受け渡し可（リダイレクト時）</td></tr>
+  <tr><td>グローバル変数</td><td><code>Global.varName</code>（会話全体）</td><td>会話全体で保持。外部（埋め込みページ等）からの初期値設定も可能</td></tr>
+  <tr><td>システム変数</td><td><code>System.User.DisplayName</code>、<code>Activity.Text</code> 等</td><td>ユーザー情報・会話コンテキスト。認証時は <code>System.User.*</code> にID情報</td></tr>
+  <tr><td>環境変数</td><td>ソリューションの環境変数（3-2）</td><td>環境ごとに異なる接続先URL・キー等</td></tr>
+</table>
+<p>Power Fxで加工（<code>Text()</code>、<code>If()</code>、<code>Concatenate()</code>等）。変数の型（テキスト/数値/ブール/テーブル/レコード）も基本論点。</p>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-variables" target="_blank" rel="noopener">変数の使用（MS Learn）</a></div>
+
+<!-- ================= ドメイン2 ================= -->
+<h2 class="domh" id="d2">ドメイン2：エージェントの統合と拡張<span class="w">40–45%（最大配点）</span></h2>
+
+<h3 class="sub">2-1. エンタープライズ知識ソースへの接続（Connect to enterprise knowledge sources）</h3>
+
+<h4>Copilotコネクタ（旧Microsoft Graphコネクタ）<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>Copilotコネクタ</b>＝ServiceNow、SAP、Salesforce、Confluence、Jira等の外部データをMicrosoft Graph／セマンティックインデックスに取り込み、Copilot・エージェントの知識として検索可能にする仕組み。管理者がMicrosoft 365管理センターで構成し、<b>取込み時にACL（アクセス権）をマッピング</b>してユーザー権限を尊重させる。</li>
+  <li>Copilot Studio側では知識ソース追加画面からCopilotコネクタ由来のデータを知識として追加。「SAPのデータを社内エージェントの知識にしたい（リアルタイム性は不要・検索型）」→ Copilotコネクタが正答。リアルタイム操作が必要なら→コネクタ／API（ツール）という対比が最頻出想定。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoftsearch/connectors-overview" target="_blank" rel="noopener">Copilotコネクタの概要（MS Learn）</a></div>
+
+<h4>Power Platformコネクタを知識として使用<span class="lv mid">出題可能性：中</span></h4>
+<ul>
+  <li>Dataverse等の構造化データを知識ソースとして追加し、自然言語Q&Aに使用（Dataverseは複数テーブル選択・用語集での意味補強が可能）。</li>
+  <li>非構造化ファイル系（SharePoint・OneDrive）との使い分け：<b>SharePoint知識はユーザー本人の権限で検索</b>される点が重要。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio" target="_blank" rel="noopener">知識ソースの概要（MS Learn）</a></div>
+
+<h4>Azure AI Searchへの接続<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>既存の<b>Azure AI Searchインデックス</b>を知識ソースとして追加（接続にはエンドポイントと管理キー/認証が必要）。<b>ベクトル検索対応インデックス</b>を使った高精度RAGが目的。</li>
+  <li>「自社で構築済みの検索インデックスをエージェントの回答根拠にしたい」→ Azure AI Search知識。インデックス要件（検索可能なテキストフィールド等）も出題され得る。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/search/?terms=Copilot%20Studio%20Azure%20AI%20Search%20knowledge" target="_blank" rel="noopener">MS Learn内検索：Copilot Studio × Azure AI Search</a></div>
+
+<h3 class="sub">2-2. エージェントへのツール追加（Add tools to agents）</h3>
+
+<h4>computer use（コンピューター操作）の構成と監視<span class="lv hi">出題可能性：高（新機能の目玉）</span></h4>
+<ul>
+  <li><b>computer use</b>＝エージェントがWebサイトやデスクトップアプリの<b>UIを人間のように操作</b>（クリック・入力・画面認識）してタスクを自動化する機能。<b>APIやコネクタが存在しないレガシーシステムの自動化</b>が主用途。Power Automate Desktopとの違い＝画面変化に適応する推論ベースの操作（セレクター固定でない）。</li>
+  <li>実行はマネージド（ホステッド）環境またはローカルマシン上のブラウザーで行われ、<b>実行中の操作履歴（スクリーンショット・推論過程）を確認・監視できる</b>。人間の介入（確認）を挟む構成も可能。</li>
+  <li>前提条件（環境の地域・課金・プレビュー登録等）や「どのようなタスクに適するか（API無しのUI操作）／適さないか（API があるならAPIを使う）」の判断問題を想定。プレビュー段階の機能だが「広く使われるプレビューは出題対象」と公式が明記しているため要対策。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use" target="_blank" rel="noopener">computer use（MS Learn）</a></div>
+
+<h4>MCPツールの構成<span class="lv hi">出題可能性：高（新機能の目玉）</span></h4>
+<ul>
+  <li><b>MCP（Model Context Protocol）</b>＝AIエージェントにツール・リソースを標準化された方法で提供するオープンプロトコル。Copilot Studioでは<b>MCPサーバーをツールとして追加</b>すると、サーバーが公開するツール群が動的に利用可能になる（サーバー側でツールを追加・変更するとエージェント側に自動反映＝個別メンテ不要）。</li>
+  <li>接続方式は<b>Streamable HTTP</b>（リモートMCPサーバー）。認証（API キー、OAuth 等）を構成。内部的にはカスタムコネクタ基盤上で動作するため<b>DLPポリシーで統制可能</b>。</li>
+  <li>使い分け：単発API→REST APIツール／動的に増減するツール群・複数エージェントでの共有→MCP。<b>生成オーケストレーションが有効であることが前提</b>。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp" target="_blank" rel="noopener">MCPサーバーをエージェントに追加（MS Learn）</a></div>
+
+<h4>既存カスタムコネクタをツールとして追加<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>環境内に作成済みの<b>カスタムコネクタ</b>（OpenAPI定義から作成、認証：なし/API キー/OAuth2.0）をエージェントのツールとして追加。アクションの<b>説明文がオーケストレーターのツール選択の決め手</b>になるため、明確な説明を書くことが重要。</li>
+  <li>カスタムコネクタは<b>ソリューションに含めて環境間移送</b>できる（ALMと連動）。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/connectors/custom-connectors/" target="_blank" rel="noopener">カスタムコネクタの概要（MS Learn）</a></div>
+
+<h4>REST APIをエージェントに追加<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>ツール追加で<b>「REST API」を選択し、OpenAPI（Swagger）仕様ファイル（JSON/YAML）をアップロード</b>→認証方式を構成→利用する操作を選択→各操作の説明・パラメーター説明を整備。</li>
+  <li>カスタムコネクタとの違い：REST APIツールは<b>エージェントに直接紐づく軽量な統合</b>、カスタムコネクタは<b>環境資産として再利用・DLP統制</b>。シナリオでの使い分け判断が問われ得る。</li>
+</ul>
+
+<h3 class="sub">2-3. マルチエージェント連携（Configure multi-agent collaboration）</h3>
+
+<h4>マルチエージェントソリューションの設計<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>設計パターン：<b>メイン（オーケストレーター）エージェント</b>がユーザー対応し、専門特化した<b>接続エージェント（connected agents／子エージェント）</b>へタスクを委任。単一巨大エージェントより、<b>責務分割された小さなエージェントの組み合わせ</b>が推奨。</li>
+  <li>委任の判断材料は<b>各エージェントの名前と説明（description）</b>。「委任が意図通り起きない」→説明文を明確化、が定石の対処。</li>
+  <li>会話コンテキスト・変数の受け渡し、委任時のユーザー体験（シームレスに同一会話で応答）も論点。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/search/?terms=Copilot%20Studio%20multi-agent%20connected%20agents" target="_blank" rel="noopener">MS Learn内検索：Copilot Studio マルチエージェント</a></div>
+
+<h4>Foundryエージェントの統合<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>Microsoft Foundry（旧Azure AI Foundry）のエージェント（Foundry Agent Service）</b>をCopilot Studioの接続エージェントとして追加できる。プロコード側（Foundry）で構築した高度なエージェントを、Copilot Studio製エージェントの背後で活用するパターン。</li>
+  <li>接続にはFoundry側のプロジェクト／エージェントへの接続情報と権限が必要。「データサイエンスチームがFoundryで構築したエージェントを、既存のTeams向けエージェントから呼び出したい」→ Foundryエージェントを接続エージェントとして追加、が典型正答。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank" rel="noopener">Microsoft Foundryドキュメント（MS Learn）</a></div>
+
+<h4>既存Copilot Studioエージェントの統合<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>同一環境（または共有された）既存のCopilot Studioエージェントを<b>「エージェントを追加」でメインエージェントに接続</b>。共有権限が必要。既存資産の再利用としての出題を想定。</li>
+</ul>
+
+<h4>Fabricデータエージェントの統合<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>Microsoft Fabricのデータエージェント（data agent）</b>＝Lakehouse/Warehouse/セマンティックモデル等のFabricデータに対して自然言語Q&Aを行うエージェント。これをCopilot Studioから接続エージェントとして統合し、<b>全社データ分析への自然言語アクセス</b>をチャットで提供。</li>
+  <li>「販売データ（Fabric上）に対する自然言語の質問に、Teamsのエージェントで答えさせたい」→ Fabricデータエージェント統合が正答。Fabric側の前提（データエージェント作成済み・容量・権限）も軽く問われ得る。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent" target="_blank" rel="noopener">Fabricデータエージェントの概念（MS Learn）</a></div>
+
+<h4>A2Aプロトコルによるマルチエージェント<span class="lv hi">出題可能性：高（新概念）</span></h4>
+<ul>
+  <li><b>A2A（Agent2Agent）プロトコル</b>＝ベンダー・フレームワークをまたいで<b>エージェント同士が発見・通信するためのオープン標準プロトコル</b>。エージェントは「Agent Card」（能力のメタデータ）を公開し、他エージェントがタスクを依頼できる。</li>
+  <li>MCPとの対比が最重要：<b>MCP＝エージェント⇔ツール（機能）の接続標準／A2A＝エージェント⇔エージェントの連携標準</b>。「LangGraph等の外部フレームワークで構築されたエージェントとCopilot Studioエージェントを連携させたい」→ A2A、が典型。</li>
+</ul>
+
+<h3 class="sub">2-4. Azureとの統合（Integrate agents with Azure）</h3>
+
+<h4>Azure AI Search＋Foundryによる生成型回答<span class="lv mid">出題可能性：中〜高</span></h4>
+<ul>
+  <li>生成型回答を<b>Azure OpenAI（Foundry）のモデル＋Azure AI Searchインデックス</b>の組み合わせ（Azure OpenAI On Your Data相当の構成）で行う。自社チューニングした検索×選択したモデルで回答品質・統制を高めたい場合の構成。</li>
+  <li>必要要素：Azure AI Searchインデックス、Foundry（Azure OpenAI）リソースとモデルデプロイ、接続情報。</li>
+</ul>
+
+<h4>カスタムプロンプトでFoundryモデルカタログを使用<span class="lv hi">出題可能性：高（新機能）</span></h4>
+<ul>
+  <li>プロンプトビルダーの<b>モデル選択で、既定モデル以外にFoundryモデルカタログのモデル（BYOM：bring your own model）</b>を選択できる。自社でファインチューニングしたモデルや特定タスク向けモデルをエージェントの応答生成に使用するシナリオ。</li>
+  <li>Foundry側との接続構成（Azureサブスクリプション・デプロイ済みモデル）が前提。</li>
+</ul>
+
+<h4>Application Insightsによる監視<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li>Copilot Studioエージェントの設定で<b>Azure Application Insightsの接続文字列（connection string）</b>を構成すると、会話イベント（トピック起動・メッセージ・エラー等）のテレメトリが送信される。</li>
+  <li>Kusto（KQL）クエリで<b>カスタム分析・アラート・ダッシュボード</b>を構築。組み込み分析（Copilot Studioの分析ページ）では足りない詳細監視・長期保持・独自KPIが要件のときの正答。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/search/?terms=Copilot%20Studio%20Application%20Insights%20telemetry" target="_blank" rel="noopener">MS Learn内検索：Copilot Studio × Application Insights</a></div>
+
+<!-- ================= ドメイン3 ================= -->
+<h2 class="domh" id="d3">ドメイン3：エージェントのテストと管理<span class="w">20–25%</span></h2>
+
+<h3 class="sub">3-1. エージェントパフォーマンスの評価（Evaluate agent performance）</h3>
+
+<h4>テストセットの作成<span class="lv hi">出題可能性：高（2026年3月GAの新機能）</span></h4>
+<ul>
+  <li><b>エージェント評価（Agent Evaluation）</b>機能：Copilot Studio内で<b>テストセット（評価セット）</b>を作成し、質問（テストクエリ）と期待される回答を登録して自動テストを実行。</li>
+  <li>テストケースの作り方：①手動登録、②<b>AIによる自動生成</b>（エージェントの知識ソース・メタデータからテストクエリを生成——期待回答の手作業なしで品質を素早く確認）、③ファイルからの取込み。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview" target="_blank" rel="noopener">エージェント評価と評価方法の選択（MS Learn）</a></div>
+
+<h4>評価方法の選択<span class="lv hi">出題可能性：高</span></h4>
+<table>
+  <tr><th>評価方法</th><th>仕組み</th><th>適する場面</th></tr>
+  <tr><td><b>Exact match（完全一致）</b></td><td>期待回答と一字一句一致すれば合格</td><td>数値・コード・定型句など、短く正確な答えが決まっている場合</td></tr>
+  <tr><td><b>General quality（全般的品質）</b></td><td>LLMが回答品質（正確性・関連性・根拠）を判定（LLM-as-a-judge）</td><td>決まった正解文がない生成型回答。参照文書・会話の流れに基づく柔軟な評価</td></tr>
+</table>
+<p>「回答が毎回言い回しが変わるFAQエージェントを自動評価したい」→ General quality。「社員番号の照会結果を検証」→ Exact match。この使い分けが最頻出想定。</p>
+
+<h4>テスト結果のレビュー<span class="lv mid">出題可能性：中</span></h4>
+<ul>
+  <li>実行結果は合格/不合格、スコア、判定理由を一覧で確認。不合格ケースから知識・指示・トピックの改善につなげる<b>回帰テスト（変更後に再実行して劣化検知）</b>の運用。</li>
+  <li>補完ツール：<b>Copilot Studio Kit</b>（コミュニティ提供のエンタープライズ向けテスト基盤。大規模・監査要件向け）——直接の出題可能性は低いが名前は知っておく。</li>
+</ul>
+
+<h3 class="sub">3-2. ALM：アプリケーションライフサイクル管理（Implement ALM for agents）</h3>
+
+<h4>ソリューションの作成とエージェントの追加<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>ソリューション（solution）</b>＝Dataverse上の移送単位。エージェント・トピック・フロー・カスタムコネクタ・環境変数をまとめ、<b>開発→テスト→本番へ展開</b>する。</li>
+  <li>ベストプラクティス：<b>最初からカスタムソリューション＋カスタム発行者（publisher）で作る</b>（既定ソリューション/既定発行者を避ける）。作成済みエージェントは「既存を追加」でソリューションに追加可能。</li>
+  <li><b>マネージド（管理型）ソリューション＝本番へ配布用（編集不可）／アンマネージド＝開発用</b>という使い分けは必須知識。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-overview" target="_blank" rel="noopener">Copilot Studioのソリューション（MS Learn）</a></div>
+
+<h4>環境変数の作成と使用<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>環境変数（environment variables）</b>＝環境ごとに値を切り替えられる設定値（データソースURL、SharePointサイト、シークレット参照〔Azure Key Vault〕等）。ソリューションに含めて移送し、<b>展開先環境で本番用の値を設定</b>する。</li>
+  <li>「開発と本番でSharePointサイトの参照先を切り替えたい。ハードコードを避けるには？」→ 環境変数が正答の典型。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables" target="_blank" rel="noopener">環境変数の概要（MS Learn）</a></div>
+
+<h4>Power Platformパイプラインの実装と拡張<span class="lv hi">出題可能性：高</span></h4>
+<ul>
+  <li><b>パイプライン（Pipelines in Power Platform）</b>＝環境間展開（Dev→Test→Prod）をUIから自動化するALM機能。ホスト環境にパイプラインを構成し、展開ステージを定義。作成者はCopilot Studio/Power Apps内から「パイプラインで展開」を実行。</li>
+  <li><b>拡張（extend）</b>：展開前後のイベント（Dataverseのビジネスイベント）に<b>Power Automateフローやプラグインを紐付け、承認ゲート・通知・検証を追加</b>できる（delegated deployments／サービスプリンシパルによる展開も含む）。「本番展開前に必ず承認を挟みたい」→ パイプラインの拡張＋承認フロー。</li>
+  <li>代替手段（Azure DevOps/GitHub Actions＋Power Platform Build Tools）は上位論点として名前を把握。</li>
+</ul>
+<div class="link">詳細：<a href="https://learn.microsoft.com/en-us/power-platform/alm/pipelines" target="_blank" rel="noopener">Power Platformパイプライン（MS Learn）</a></div>
+
+<!-- ================= リソース ================= -->
+<div class="card" id="resources">
+  <h3 class="sub" style="margin-top:4px;">公式学習リソース</h3>
+  <ul>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-620" target="_blank" rel="noopener">AB-620 公式Study Guide</a>（本書の準拠元）</li>
+    <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" target="_blank" rel="noopener">Microsoft Copilot Studio ドキュメント</a>（最重要。特に「エージェントの拡張」「フロー」「分析」節）</li>
+    <li><a href="https://learn.microsoft.com/en-us/power-platform/" target="_blank" rel="noopener">Microsoft Power Platform ドキュメント</a>（ALM・DLP・環境）</li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank" rel="noopener">Microsoft Foundry（Azure AI Foundry）ドキュメント</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-overview" target="_blank" rel="noopener">Microsoft 365 Copilot 概要</a></li>
+    <li><a href="https://go.microsoft.com/fwlink/?linkid=2226877" target="_blank" rel="noopener">試験サンドボックス</a>（出題UI・対話型コンポーネントの体験）</li>
+  </ul>
+</div>
+
+<div class="card" id="notes">
+  <h3 class="sub" style="margin-top:4px;">情報源と信頼度に関する注記</h3>
+  <ul>
+    <li>ドメイン構成・全サブスキル・受験情報（英語のみ／120分／700点）は<b>公式Study Guideと認定ページから直接確認済み</b>の一次情報です。</li>
+    <li>各項目の「出題可能性レベル」は、Study Guideの記載粒度・配点・新機能性から本書が推定したものであり、公式情報ではありません。</li>
+    <li>本試験は2026年6月GAの新試験のため実受験報告が少なく、出題形式の詳細（問題数・ケーススタディの有無）は未確認です。確認でき次第、出題編に反映します。</li>
+    <li>一部のMS LearnリンクはURL変更の可能性があるため、リンク切れの場合はリンクテキストでMS Learn内を検索してください（検索リンクを併記した項目もあります）。</li>
+  </ul>
+</div>
+
+<footer>
+  AB-620 解説編｜2026年7月27日作成｜準拠：公式Study Guide（updated 2026-06-24）／AI Agent Builder Associate認定ページ<br>
+  本書はAIによる試験対策資料であり、Microsoft公式教材ではありません。
+</footer>
+</div>
+</body>
+</html>
